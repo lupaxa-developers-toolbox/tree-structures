@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Iterable, Iterator
+from functools import total_ordering
 from typing import Generic, Protocol, TypeVar, cast
 
 from lupaxa.tree_structures.exceptions import DuplicateKeyError, EmptyTreeError, KeyNotFoundError
@@ -10,6 +11,7 @@ from lupaxa.tree_structures.exceptions import DuplicateKeyError, EmptyTreeError,
 _MISSING = object()
 
 
+@total_ordering
 class SupportsLessThan(Protocol):
     """A value that can be ordered with ``<``."""
 
